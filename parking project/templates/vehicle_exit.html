@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="card">
+    <div class="section-heading">
+        <h2>Vehicle Exit</h2>
+        <p>Capture exit gate information for outgoing vehicles.</p>
+    </div>
+    <form method="post" class="form-grid two-columns data-form">
+        <label>
+            <span>Vehicle Exit Gate Number</span>
+            <select name="exit_gate" required>
+                {% for gate in exit_gates %}
+                <option value="{{ gate }}">{{ gate }}</option>
+                {% endfor %}
+            </select>
+        </label>
+        <label>
+            <span>Date</span>
+            <input type="date" name="exit_date" required>
+        </label>
+        <label>
+            <span>Vehicle Type</span>
+            <select name="vehicle_type" required>
+                {% for vehicle in vehicle_types %}
+                <option value="{{ vehicle }}">{{ vehicle }}</option>
+                {% endfor %}
+            </select>
+        </label>
+        <label>
+            <span>Vehicle Number</span>
+            <input type="text" name="vehicle_number" required>
+        </label>
+        <div class="button-row full-width">
+            <button type="submit" class="primary-btn">Save</button>
+            <button type="reset" class="ghost-btn">Clear All</button>
+        </div>
+    </form>
+
+    <div class="table-card">
+        <h3>Recent Exits</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Exit Gate</th>
+                    <th>Date</th>
+                    <th>Vehicle Type</th>
+                    <th>Vehicle Number</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for row in exits %}
+                <tr>
+                    <td>{{ row.id }}</td>
+                    <td>{{ row.exit_gate }}</td>
+                    <td>{{ row.exit_date }}</td>
+                    <td>{{ row.vehicle_type }}</td>
+                    <td>{{ row.vehicle_number }}</td>
+                </tr>
+                {% else %}
+                <tr><td colspan="5">No exit records yet.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+{% endblock %}

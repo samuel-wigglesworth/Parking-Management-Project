@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="card">
+    <div class="section-heading">
+        <h2>Employees</h2>
+        <p>Add employees, update them by ID number, and upload a profile photo preview.</p>
+    </div>
+    <form method="post" enctype="multipart/form-data" class="form-grid two-columns data-form">
+        <label>
+            <span>Name</span>
+            <input type="text" name="name" required>
+        </label>
+        <label>
+            <span>Age</span>
+            <input type="number" name="age" required>
+        </label>
+        <label>
+            <span>Gender</span>
+            <select name="gender" required>
+                {% for gender in genders %}
+                <option value="{{ gender }}">{{ gender }}</option>
+                {% endfor %}
+            </select>
+        </label>
+        <label>
+            <span>ID Number</span>
+            <input type="text" name="id_number" required>
+        </label>
+        <label>
+            <span>Mobile Number</span>
+            <input type="tel" name="mobile_number" required>
+        </label>
+        <label>
+            <span>Designation</span>
+            <input type="text" name="designation" required>
+        </label>
+        <label class="full-width">
+            <span>Address</span>
+            <textarea name="address" rows="3" required></textarea>
+        </label>
+        <label class="full-width">
+            <span>Upload Photo</span>
+            <input type="file" name="photo" accept="image/*" data-preview-target="employee-preview">
+        </label>
+        <div class="preview-card full-width">
+            <img id="employee-preview" src="" alt="Uploaded employee preview" class="hidden-preview">
+        </div>
+        <div class="button-row full-width">
+            <button type="submit" name="action" value="save" class="primary-btn">Save</button>
+            <button type="submit" name="action" value="update" class="secondary-btn">Update</button>
+        </div>
+    </form>
+
+    <div class="employee-grid">
+        {% for row in employees %}
+        <article class="employee-card">
+            <div class="employee-photo">
+                {% if row.photo_path %}
+                <img src="{{ url_for('static', filename=row.photo_path) }}" alt="{{ row.name }}">
+                {% else %}
+                <div class="photo-placeholder">No Photo</div>
+                {% endif %}
+            </div>
+            <div class="employee-copy">
+                <h3>{{ row.name }}</h3>
+                <p>{{ row.designation }}</p>
+                <small>ID: {{ row.id_number }} | Mobile: {{ row.mobile_number }}</small>
+            </div>
+        </article>
+        {% else %}
+        <p>No employees saved yet.</p>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block content %}
+<main class="auth-wrapper">
+    <section class="card auth-card">
+        <div class="auth-copy">
+            <span class="eyebrow">Create Account</span>
+            <h2>Sign Up</h2>
+            <p>Register a new user to access the parking management dashboard.</p>
+        </div>
+        <form method="post" class="form-grid two-columns">
+            <label>
+                <span>Username</span>
+                <input type="text" name="username" required>
+            </label>
+            <label>
+                <span>Gender</span>
+                <select name="gender" required>
+                    {% for gender in genders %}
+                    <option value="{{ gender }}">{{ gender }}</option>
+                    {% endfor %}
+                </select>
+            </label>
+            <label>
+                <span>Password</span>
+                <input type="password" name="password" required>
+            </label>
+            <label>
+                <span>Confirm Password</span>
+                <input type="password" name="confirm_password" required>
+            </label>
+            <label class="full-width">
+                <span>Phone Number</span>
+                <input type="tel" name="phone" required>
+            </label>
+            <div class="button-row full-width">
+                <button type="submit" class="primary-btn">Confirm</button>
+                <a href="{{ url_for('login') }}" class="secondary-btn">Sign In</a>
+            </div>
+        </form>
+    </section>
+</main>
+{% endblock %}

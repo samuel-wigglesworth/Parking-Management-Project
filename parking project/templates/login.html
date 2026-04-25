@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block content %}
+<main class="auth-wrapper">
+    <section class="card auth-card">
+        <div class="auth-copy">
+            <span class="eyebrow">Secure Parking Control</span>
+            <h2>Sign In</h2>
+            <p>Access vehicle entries, exits, bills, bookings, employees, and maintenance records from one dashboard.</p>
+        </div>
+        <form method="post" class="form-grid">
+            <label>
+                <span>Username</span>
+                <input type="text" name="username" required>
+            </label>
+            <label>
+                <span>Password</span>
+                <input type="password" name="password" required>
+            </label>
+            <div class="button-row">
+                <button type="submit" class="primary-btn">Login</button>
+                <a href="{{ url_for('signup') }}" class="secondary-btn">Sign Up</a>
+            </div>
+        </form>
+    </section>
+</main>
+{% endblock %}

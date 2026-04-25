@@ -1,0 +1,37 @@
+<svg width="900" height="420" viewBox="0 0 900 420" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="900" height="420" rx="32" fill="url(#bg)"/>
+  <circle cx="141" cy="87" r="58" fill="#FFD58E" fill-opacity="0.45"/>
+  <circle cx="775" cy="311" r="76" fill="#A9E2D0" fill-opacity="0.5"/>
+  <rect x="78" y="285" width="744" height="14" rx="7" fill="#C3D7CF"/>
+  <rect x="95" y="302" width="707" height="9" rx="4.5" fill="#DCEAE3"/>
+  <g transform="translate(112 150)">
+    <path d="M0 91C0 65.0426 21.0426 44 47 44H198.293C214.441 44 229.375 35.3079 237.384 21.2529L245.651 6.74708C248.694 1.40737 254.371 -1.58284 260.48 0.760456L344.943 33.1704C358.309 38.2965 367.69 50.9748 369.177 65.206L372 92H0V91Z" fill="#0F766E"/>
+    <rect x="28" y="68" width="97" height="29" rx="12" fill="#DBF4EC"/>
+    <rect x="145" y="68" width="106" height="29" rx="12" fill="#DBF4EC"/>
+    <circle cx="84" cy="101" r="30" fill="#1F2937"/>
+    <circle cx="84" cy="101" r="14" fill="#E5E7EB"/>
+    <circle cx="294" cy="101" r="30" fill="#1F2937"/>
+    <circle cx="294" cy="101" r="14" fill="#E5E7EB"/>
+  </g>
+  <g transform="translate(398 170)">
+    <path d="M0 72C0 48.804 18.804 30 42 30H162.566C172.108 30 181.351 26.761 188.801 20.81L204.201 8.51C212.429 1.9378 223.226 -0.417352 233.521 2.14067L308.281 20.7149C326.278 25.1858 338.93 41.3357 338.93 59.88V73H0V72Z" fill="#F59E0B"/>
+    <rect x="33" y="49" width="79" height="24" rx="10" fill="#FFF4D8"/>
+    <rect x="128" y="49" width="82" height="24" rx="10" fill="#FFF4D8"/>
+    <circle cx="79" cy="80" r="24" fill="#1F2937"/>
+    <circle cx="79" cy="80" r="11" fill="#F3F4F6"/>
+    <circle cx="264" cy="80" r="24" fill="#1F2937"/>
+    <circle cx="264" cy="80" r="11" fill="#F3F4F6"/>
+  </g>
+  <text x="450" y="82" text-anchor="middle" fill="#164E45" font-family="Segoe UI, Arial, sans-serif" font-size="34" font-weight="700">
+    Smart Parking Dashboard
+  </text>
+  <text x="450" y="116" text-anchor="middle" fill="#5C776D" font-family="Segoe UI, Arial, sans-serif" font-size="18">
+    Manage entries, exits, employees, bookings, bills, and maintenance in one place.
+  </text>
+  <defs>
+    <linearGradient id="bg" x1="37" y1="19" x2="833" y2="420" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F7FFFC"/>
+      <stop offset="1" stop-color="#FFF8EA"/>
+    </linearGradient>
+  </defs>
+</svg>

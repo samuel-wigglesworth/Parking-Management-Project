@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="card">
+    <div class="section-heading">
+        <h2>Parking Maintenance</h2>
+        <p>Track maintenance details and associated costs.</p>
+    </div>
+    <form method="post" class="form-grid data-form">
+        <label>
+            <span>Maintenance Details</span>
+            <textarea name="details" rows="4" required></textarea>
+        </label>
+        <label>
+            <span>Maintenance Cost</span>
+            <input type="number" step="0.01" name="cost" required>
+        </label>
+        <div class="button-row">
+            <button type="submit" class="primary-btn">Save</button>
+            <button type="reset" class="ghost-btn">Clear All</button>
+        </div>
+    </form>
+
+    <div class="table-card">
+        <h3>Recent Maintenance Records</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Maintenance Details</th>
+                    <th>Cost</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for row in records %}
+                <tr>
+                    <td>{{ row.id }}</td>
+                    <td>{{ row.details }}</td>
+                    <td>{{ row.cost }}</td>
+                </tr>
+                {% else %}
+                <tr><td colspan="3">No maintenance records yet.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+{% endblock %}

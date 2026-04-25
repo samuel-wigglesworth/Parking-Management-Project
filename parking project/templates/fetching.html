@@ -1,0 +1,133 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="card">
+    <div class="section-heading">
+        <h2>Fetching</h2>
+        <p>Switch between saved maintenance, entries, exits, and booking records, then print any table.</p>
+    </div>
+
+    <div class="button-row">
+        <button class="secondary-btn fetch-toggle active" data-target="maintenance-table">Maintenance</button>
+        <button class="secondary-btn fetch-toggle" data-target="entries-table">Vehicle Entries</button>
+        <button class="secondary-btn fetch-toggle" data-target="exits-table">Vehicle Exit</button>
+        <button class="secondary-btn fetch-toggle" data-target="bookings-table">Bookings</button>
+        <button class="ghost-btn" onclick="printSection(document.querySelector('.fetch-panel.active').id)">Print Information</button>
+    </div>
+
+    <div id="maintenance-table" class="fetch-panel active">
+        <div class="table-card">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Maintenance Data</th>
+                        <th>Cost</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for row in maintenance_rows %}
+                    <tr>
+                        <td>{{ row.id }}</td>
+                        <td>{{ row.details }}</td>
+                        <td>{{ row.cost }}</td>
+                    </tr>
+                    {% else %}
+                    <tr><td colspan="3">No maintenance data found.</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div id="entries-table" class="fetch-panel">
+        <div class="table-card">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Customer Name</th>
+                        <th>Customer Number</th>
+                        <th>Entry Date</th>
+                        <th>Vehicle Type</th>
+                        <th>Vehicle Number</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for row in entry_rows %}
+                    <tr>
+                        <td>{{ row.id }}</td>
+                        <td>{{ row.customer_name }}</td>
+                        <td>{{ row.customer_id }}</td>
+                        <td>{{ row.entry_date }}</td>
+                        <td>{{ row.vehicle_type }}</td>
+                        <td>{{ row.vehicle_number }}</td>
+                    </tr>
+                    {% else %}
+                    <tr><td colspan="6">No vehicle entries found.</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div id="exits-table" class="fetch-panel">
+        <div class="table-card">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Vehicle Exit Gate</th>
+                        <th>Exit Date</th>
+                        <th>Vehicle Type</th>
+                        <th>Vehicle Number</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for row in exit_rows %}
+                    <tr>
+                        <td>{{ row.id }}</td>
+                        <td>{{ row.exit_gate }}</td>
+                        <td>{{ row.exit_date }}</td>
+                        <td>{{ row.vehicle_type }}</td>
+                        <td>{{ row.vehicle_number }}</td>
+                    </tr>
+                    {% else %}
+                    <tr><td colspan="5">No vehicle exits found.</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div id="bookings-table" class="fetch-panel">
+        <div class="table-card">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Customer Name</th>
+                        <th>Customer Number</th>
+                        <th>Parking Place</th>
+                        <th>Vehicle Type</th>
+                        <th>Address</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for row in booking_rows %}
+                    <tr>
+                        <td>{{ row.id }}</td>
+                        <td>{{ row.name }}</td>
+                        <td>{{ row.phone_number }}</td>
+                        <td>{{ row.parking_place }}</td>
+                        <td>{{ row.vehicle_type }}</td>
+                        <td>{{ row.address }}</td>
+                    </tr>
+                    {% else %}
+                    <tr><td colspan="6">No booking records found.</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>
+{% endblock %}

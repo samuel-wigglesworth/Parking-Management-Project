@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="card">
+    <div class="section-heading">
+        <h2>Vehicle Entries</h2>
+        <p>Register incoming vehicles and keep the latest entry records visible below.</p>
+    </div>
+    <form method="post" class="form-grid two-columns data-form">
+        <label>
+            <span>Customer Name</span>
+            <input type="text" name="customer_name" required>
+        </label>
+        <label>
+            <span>Customer ID</span>
+            <input type="text" name="customer_id" required>
+        </label>
+        <label>
+            <span>Date</span>
+            <input type="date" name="entry_date" required>
+        </label>
+        <label>
+            <span>Vehicle Type</span>
+            <select name="vehicle_type" required>
+                {% for vehicle in vehicle_types %}
+                <option value="{{ vehicle }}">{{ vehicle }}</option>
+                {% endfor %}
+            </select>
+        </label>
+        <label class="full-width">
+            <span>Vehicle ID / Number</span>
+            <input type="text" name="vehicle_number" required>
+        </label>
+        <div class="button-row full-width">
+            <button type="submit" class="primary-btn">Save</button>
+            <a href="{{ url_for('vehicle_entries') }}" class="secondary-btn">Add Entry</a>
+            <button type="reset" class="ghost-btn">Clear All</button>
+        </div>
+    </form>
+
+    <div class="table-card">
+        <h3>Recent Entries</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Customer</th>
+                    <th>Customer ID</th>
+                    <th>Date</th>
+                    <th>Vehicle Type</th>
+                    <th>Vehicle Number</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for row in entries %}
+                <tr>
+                    <td>{{ row.id }}</td>
+                    <td>{{ row.customer_name }}</td>
+                    <td>{{ row.customer_id }}</td>
+                    <td>{{ row.entry_date }}</td>
+                    <td>{{ row.vehicle_type }}</td>
+                    <td>{{ row.vehicle_number }}</td>
+                </tr>
+                {% else %}
+                <tr><td colspan="6">No entries yet.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+{% endblock %}

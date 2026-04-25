@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="card dashboard-card">
+    <div class="dashboard-grid">
+        <a href="{{ url_for('vehicle_entries') }}" class="dashboard-link">Vehicle Entries</a>
+        <a href="{{ url_for('vehicle_exit') }}" class="dashboard-link">Vehicle Exit</a>
+        <a href="{{ url_for('employees') }}" class="dashboard-link">Employees</a>
+        <a href="{{ url_for('bills') }}" class="dashboard-link">Bills</a>
+        <a href="{{ url_for('maintenance') }}" class="dashboard-link">Parking Maintenance</a>
+        <a href="{{ url_for('booking') }}" class="dashboard-link">Parking Booking</a>
+        <a href="{{ url_for('fetching') }}" class="dashboard-link">Fetching</a>
+        <a href="{{ url_for('logout') }}" class="dashboard-link logout-tile">Logout</a>
+    </div>
+
+    <div class="hero-visual">
+        <img src="{{ url_for('static', filename='images/vehicles.svg') }}" alt="Vehicles illustration">
+    </div>
+</section>
+{% endblock %}
